@@ -1,0 +1,13 @@
+elt_dbt_pipeline:
+  outputs:
+    dev:
+      account: ki22362.ap-southeast-1
+      database: dbt_db
+      password: '@@Jackorpun123'
+      role: dbt_role
+      schema: dbt_schema
+      threads: 10
+      type: snowflake
+      user: dbt_user
+      warehouse: dbt_wh
+  target: dev

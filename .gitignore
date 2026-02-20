@@ -1,0 +1,7 @@
+
+elt_dbt_pipeline/target/
+elt_dbt_pipeline/dbt_packages/
+logs/
+.venv
+.env
+
