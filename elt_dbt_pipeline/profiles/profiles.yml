@@ -1,13 +1,13 @@
 elt_dbt_pipeline:
   outputs:
     dev:
-      account: ki22362.ap-southeast-1
-      database: dbt_db
-      password: '@@Jackorpun123'
-      role: dbt_role
-      schema: dbt_schema
-      threads: 10
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE') }}"
+      schema: "{{ env_var('SNOWFLAKE_SCHEMA') }}"
+      threads: "{{ env_var('SNOWFLAKE_THREADS') | int }}"
       type: snowflake
-      user: dbt_user
-      warehouse: dbt_wh
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE') }}"
   target: dev
