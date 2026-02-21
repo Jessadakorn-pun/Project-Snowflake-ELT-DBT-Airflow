@@ -192,7 +192,19 @@ All services share the `snowflake-elt-dbt` Docker network.
 ## dbt Data Flow
 
 ```
-![Architecture](./images/Arch Diagram.drawio)
+[Source: TPCH]
+      │
+      ├── stg_tpch_orders          (staging — cleaned orders)
+      └── stg_tpch_line_items      (staging — cleaned line items)
+                    │
+                    ▼
+          int_order_items           (intermediate — joined)
+                    │
+                    ▼
+      int_order_items_summary       (intermediate — aggregated)
+                    │
+                    ▼
+            fct_orders              (mart — final fact table)
 ```
 
 **Custom tests** validate the output:
